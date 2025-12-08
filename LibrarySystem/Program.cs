@@ -25,6 +25,7 @@ class Program
                 Console.WriteLine("9. Додати нового читача");
                 Console.WriteLine("10. Списати книгу");
                 Console.WriteLine("11. Додати книгу до фонду");
+                Console.WriteLine("12. Чи можна видати книгу?");
                 Console.WriteLine("0. Вихід");
 
                 Console.Write("Оберіть дію: ");
@@ -70,6 +71,9 @@ class Program
                         break;
                     case "11":
                         lib.AddBook();
+                        break;
+                    case "12":
+                        lib.CheckBookAvailability();
                         break;
                     case "0":
                         return;

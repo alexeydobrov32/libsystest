@@ -190,4 +190,32 @@ public class Library
         });
         Console.WriteLine("✅ Книгу додано!");
     }
+
+    public void CheckBookAvailability()
+    {
+        Console.Write("Введіть шифр книги для перевірки: ");
+        string code = Console.ReadLine();
+
+        var book = Books.FirstOrDefault(b => b.Code == code);
+        if (book == null)
+        {
+            Console.WriteLine("Книгу не знайдено!");
+            return;
+        }
+
+        // Рахуємо, скільки разів цей шифр зустрічається у читачів
+        int borrowedCount = Readers.SelectMany(r => r.BorrowedCodes)
+                                   .Count(c => c == code);
+
+        int available = book.Count - borrowedCount;
+
+        if (available > 0)
+        {
+            Console.WriteLine($"✅ Книгу '{book.Name}' можна видати. Доступно екземплярів: {available}");
+        }
+        else
+        {
+            Console.WriteLine($"⛔ Книгу '{book.Name}' видати не можна. Всі {book.Count} екземплярів на руках.");
+        }
+    }
 }
